@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OperatorRoster } from './OperatorRoster.js';
-import type { SafetyComplianceRecord } from './SafetyComplianceRecord.js';
-import type { LogisticsSchedule } from './LogisticsSchedule.js';
+import type { Isco8341SchemeEntry } from './Isco8341SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FarmForestrySite {
+export namespace Isco8341Receipt {
   export type PropertyKeys =
-    | 'areaHectares'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'siteName'
-    | 'siteType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly safetyRecords: SafetyComplianceRecord.ObjectSet;
-    readonly site: $SingleLinkAccessor<OperatorRoster>;
-    readonly siteRef5: $SingleLinkAccessor<LogisticsSchedule>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8341SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +58,6 @@ export namespace FarmForestrySite {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,27 +70,39 @@ export namespace FarmForestrySite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteType'
+     *   display name: 'RootCid'
      */
-    readonly siteType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace FarmForestrySite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FarmForestrySite, FarmForestrySite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8341Receipt, Isco8341Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmForestrySite.Props = keyof FarmForestrySite.Props,
-  > = $Osdk.Instance<FarmForestrySite, OPTIONS, K>;
+    K extends keyof Isco8341Receipt.Props = keyof Isco8341Receipt.Props,
+  > = $Osdk.Instance<Isco8341Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmForestrySite.Props = keyof FarmForestrySite.Props,
+    K extends keyof Isco8341Receipt.Props = keyof Isco8341Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FarmForestrySite extends $ObjectTypeDefinition {
+export interface Isco8341Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FarmForestrySite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco8341Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FarmForestrySite.ObjectSet;
-    props: FarmForestrySite.Props;
-    linksType: FarmForestrySite.Links;
-    strictProps: FarmForestrySite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FarmForestrySite';
-    description: 'A physical site (farm or forestry area) where mobile plant operations are conducted.';
-    displayName: 'Farm & Forestry Site';
+    objectSet: Isco8341Receipt.ObjectSet;
+    props: Isco8341Receipt.Props;
+    linksType: Isco8341Receipt.Links;
+    strictProps: Isco8341Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8341Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8341.';
+    displayName: 'ISCO-8341 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,24 @@ export interface FarmForestrySite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      safetyRecords: $ObjectMetadata.Link<SafetyComplianceRecord, true>;
-      site: $ObjectMetadata.Link<OperatorRoster, false>;
-      siteRef5: $ObjectMetadata.Link<LogisticsSchedule, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8341SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface FarmForestrySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,27 +205,39 @@ export interface FarmForestrySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'ReceiptId'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteType'
+       *   display name: 'RootCid'
        */
-      siteType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface FarmForestrySite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FarmForestrySite';
+    rid: 'ri.Isco8341Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FarmForestrySite = {
+export const Isco8341Receipt = {
   type: 'object',
-  apiName: 'FarmForestrySite',
+  apiName: 'Isco8341Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FarmForestrySite',
+    rid: 'ri.Isco8341Receipt',
   },
-} satisfies FarmForestrySite & { internalDoNotUseMetadata: { rid: string } } as FarmForestrySite;
+} satisfies Isco8341Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8341Receipt;

@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/mobile-farm-forestry-ops-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isco-8341-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-834-v1';
 /**
