@@ -1,6 +1,6 @@
-export { EquipmentServiceRecord } from './objects/EquipmentServiceRecord.js';
-export { FarmForestrySite } from './objects/FarmForestrySite.js';
-export { LogisticsSchedule } from './objects/LogisticsSchedule.js';
-export { MaintenanceOrder } from './objects/MaintenanceOrder.js';
-export { OperatorRoster } from './objects/OperatorRoster.js';
-export { SafetyComplianceRecord } from './objects/SafetyComplianceRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco8341ConceptNode } from './objects/Isco8341ConceptNode.js';
+export { Isco8341CrosswalkEdge } from './objects/Isco8341CrosswalkEdge.js';
+export { Isco8341Receipt } from './objects/Isco8341Receipt.js';
+export { Isco8341SchemeEntry } from './objects/Isco8341SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
